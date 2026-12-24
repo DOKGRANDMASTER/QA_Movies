@@ -7,9 +7,11 @@ class MoviesApi(CustomRequester):
     """API-класс для работы с эндпоинтом /movies."""
 
     def __init__(self, api_manager: "ApiManager"):
-        super().__init__(api_manager, base_url=api_manager.base_url)
-        # переиспользуем сессию ApiManager, токен и заголовки общие
-        self.session = api_manager.requester.session
+        super().__init__(
+            api_manager,
+            base_url=api_manager.base_url,
+            session=api_manager.session,
+        )
         self.movies_url = f"{api_manager.base_url}/movies"
 
     def get_movies(
@@ -31,7 +33,11 @@ class MoviesApi(CustomRequester):
             expected_status=expected_status,
         )
 
-    def create_movie(self, payload: Dict[str, Any], expected_status: int = 201):
+    def create_movie(
+        self,
+        payload: Dict[str, Any],
+        expected_status: int = 201,
+    ):
         """POST /movies, создать новый фильм."""
         return self.post(
             url=self.movies_url,
@@ -39,7 +45,12 @@ class MoviesApi(CustomRequester):
             expected_status=expected_status,
         )
 
-    def update_movie(self, movie_id: int, payload: Dict[str, Any], expected_status: int = 200):
+    def update_movie(
+        self,
+        movie_id: int,
+        payload: Dict[str, Any],
+        expected_status: int = 200,
+    ):
         """PATCH /movies/{id}, частичное обновление фильма."""
         return self.patch(
             url=f"{self.movies_url}/{movie_id}",

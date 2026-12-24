@@ -7,11 +7,14 @@ class TestMoviesCrud:
     # ========== Позитивные ==========
 
     def test_create_movie_returns_created_entity(
-        self, admin_api_manager: ApiManager, movie_payload: dict
+        self,
+        admin_api_manager: ApiManager,
+        movie_payload: dict,
     ):
         """Позитивный: POST /movies создаёт фильм и возвращает его данные."""
         response = admin_api_manager.movies_api.create_movie(
-            movie_payload, expected_status=201
+            movie_payload,
+            expected_status=201,
         )
         created = response.json()
 
@@ -22,7 +25,8 @@ class TestMoviesCrud:
 
         # cleanup
         admin_api_manager.movies_api.delete_movie(
-            created["id"], expected_status=200
+            created["id"],
+            expected_status=200,
         )
 
     def test_update_movie_changes_fields(
@@ -44,16 +48,20 @@ class TestMoviesCrud:
         assert updated["rating"] == update_movie_payload["rating"]
 
     def test_delete_movie_removes_entity(
-        self, admin_api_manager: ApiManager, created_movie_id: int
+        self,
+        admin_api_manager: ApiManager,
+        created_movie_id: int,
     ):
         """Позитивный: DELETE /movies/{id} удаляет фильм."""
         admin_api_manager.movies_api.delete_movie(
-            created_movie_id, expected_status=200
+            created_movie_id,
+            expected_status=200,
         )
 
         # фильм больше не доступен
         admin_api_manager.movies_api.get_movie_by_id(
-            movie_id=created_movie_id, expected_status=404
+            movie_id=created_movie_id,
+            expected_status=404,
         )
 
     # ========== Негативные ==========
@@ -65,7 +73,8 @@ class TestMoviesCrud:
     ):
         """Негативный: POST /movies с невалидным payload возвращает 400."""
         admin_api_manager.movies_api.create_movie(
-            invalid_movie_payload, expected_status=400
+            invalid_movie_payload,
+            expected_status=400,
         )
 
     def test_update_nonexistent_movie_returns_404(
@@ -74,7 +83,7 @@ class TestMoviesCrud:
         nonexistent_movie_id: int,
         update_movie_payload: dict,
     ):
-        """Негативный: PATCH /movies/{id} для несуществующего ID возвращает 404."""
+        """Негативный: PATCH /movies/{id} для несуществующего ID даёт 404."""
         admin_api_manager.movies_api.update_movie(
             movie_id=nonexistent_movie_id,
             payload=update_movie_payload,
@@ -82,25 +91,34 @@ class TestMoviesCrud:
         )
 
     def test_delete_nonexistent_movie_returns_404(
-        self, admin_api_manager: ApiManager, nonexistent_movie_id: int
+        self,
+        admin_api_manager: ApiManager,
+        nonexistent_movie_id: int,
     ):
-        """Негативный: DELETE /movies/{id} для несуществующего ID возвращает 404."""
+        """Негативный: DELETE /movies/{id} для несуществующего ID даёт 404."""
         admin_api_manager.movies_api.delete_movie(
-            movie_id=nonexistent_movie_id, expected_status=404
+            movie_id=nonexistent_movie_id,
+            expected_status=404,
         )
 
     def test_create_movie_without_token_returns_401(
-        self, unauthorized_api_manager: ApiManager, movie_payload: dict
+        self,
+        unauthorized_api_manager: ApiManager,
+        movie_payload: dict,
     ):
         """Негативный: POST /movies без токена возвращает 401."""
         unauthorized_api_manager.movies_api.create_movie(
-            movie_payload, expected_status=401
+            movie_payload,
+            expected_status=401,
         )
 
     def test_create_movie_with_user_role_returns_403(
-        self, user_api_manager: ApiManager, movie_payload: dict
+        self,
+        user_api_manager: ApiManager,
+        movie_payload: dict,
     ):
         """Негативный: POST /movies с ролью USER возвращает 403."""
         user_api_manager.movies_api.create_movie(
-            movie_payload, expected_status=403
+            movie_payload,
+            expected_status=403,
         )

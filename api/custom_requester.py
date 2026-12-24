@@ -10,12 +10,10 @@ class CustomRequester:
         self,
         api_manager=None,
         base_url: str = "",
-        headers: Optional[dict] = None,
+        session: Optional[requests.Session] = None,
     ):
         self.api_manager = api_manager
-        self.session = requests.Session()
-        if headers:
-            self.session.headers.update(headers)
+        self.session = session or requests.Session()
 
     def set_token(self, token: str):
         """Установить Bearer-токен для всех последующих запросов."""
@@ -36,10 +34,6 @@ class CustomRequester:
     def post(self, url: str, expected_status: int = 201, **kwargs):
         """POST-запрос с проверкой статуса."""
         return self._send("POST", url, expected_status, **kwargs)
-
-    def put(self, url: str, expected_status: int = 200, **kwargs):
-        """PUT-запрос с проверкой статуса."""
-        return self._send("PUT", url, expected_status, **kwargs)
 
     def patch(self, url: str, expected_status: int = 200, **kwargs):
         """PATCH-запрос с проверкой статуса."""

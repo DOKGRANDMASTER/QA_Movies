@@ -5,7 +5,9 @@ class TestAuth:
     """Позитивные и негативные тесты для POST /login."""
 
     def test_login_returns_access_token(
-        self, api_manager: ApiManager, admin_credentials: dict
+        self,
+        api_manager: ApiManager,
+        admin_credentials: dict,
     ):
         """Позитивный: логин админа возвращает accessToken и refreshToken."""
         response = api_manager.auth_api.login(
@@ -23,7 +25,9 @@ class TestAuth:
         assert "ADMIN" in body["user"]["roles"]
 
     def test_login_with_wrong_password_returns_401(
-        self, api_manager: ApiManager, admin_credentials: dict
+        self,
+        api_manager: ApiManager,
+        admin_credentials: dict,
     ):
         """Негативный: неверный пароль возвращает 401."""
         api_manager.auth_api.login(
@@ -33,7 +37,8 @@ class TestAuth:
         )
 
     def test_login_with_nonexistent_email_returns_401(
-        self, api_manager: ApiManager
+        self,
+        api_manager: ApiManager,
     ):
         """Негативный: несуществующий email возвращает 401."""
         api_manager.auth_api.login(

@@ -14,7 +14,6 @@ class DataGenerator:
             "genreId": 1,
             "imageUrl": "https://image.url",
             "price": random.randint(100, 900),
-            "rating": 0,
             "location": random.choice(["MSK", "SPB"]),
             "published": True,
         }
@@ -27,7 +26,6 @@ class DataGenerator:
             "price": random.randint(100, 900),
             "rating": random.randint(1, 5),
         }
-
 
     @staticmethod
     def generate_nonexistent_id() -> int:
